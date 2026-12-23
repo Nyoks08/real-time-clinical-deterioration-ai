@@ -1,0 +1,19 @@
+
+{
+  "logistic_regression": {
+    "val_roc_auc": 0.8812984496124031,
+    "test_roc_auc": 0.9220246238030096
+  },
+  "xgboost_raw": {
+    "val_roc_auc": 0.8541666666666667,
+    "test_roc_auc": 0.9461924304605562,
+    "val_brier": 0.05458391085267067,
+    "test_brier": 0.04897478222846985
+  },
+  "xgboost_calibrated": {
+    "val_roc_auc": 0.9016472868217055,
+    "test_roc_auc": 0.9464204286365709,
+    "val_brier": 0.043598584830760956,
+    "test_brier": 0.04954305291175842
+  }
+}

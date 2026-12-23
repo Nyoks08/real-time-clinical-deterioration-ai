@@ -1,0 +1,10 @@
+{
+  "candidate_model_name": "xgboost",
+  "target_column": "mortality",
+  "decision_threshold": 0.5,
+  "n_features": 12,
+  "feature_columns_path": "../models/trained/feature_columns.pkl",
+  "train_medians_path": "../models/trained/train_medians.pkl",
+  "base_model_path": "../models/trained/xgboost_base_model.pkl",
+  "calibrator_path": "../models/trained/xgboost_isotonic_calibrator.pkl"
+}

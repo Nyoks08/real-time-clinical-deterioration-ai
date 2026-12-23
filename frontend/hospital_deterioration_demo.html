@@ -1,0 +1,1333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clinical Intelligence | Mortality Prediction Research</title>
+
+    <style>
+        :root {
+            --navy: #14283e;
+            --teal: #087e83;
+            --background: #f1f5f7;
+            --white: #ffffff;
+            --text: #192f43;
+            --muted: #617487;
+            --border: #dce5eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-icon {
+            font-size: 30px;
+            color: #93ede0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        header p {
+            color: #adc6d2;
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        .status {
+            padding: 10px 16px;
+            border: 1px solid #557484;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .status.good {
+            color: #9df2d6;
+        }
+
+        .status.bad {
+            color: #ffd0b2;
+        }
+
+        main {
+            max-width: 1350px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        h2 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 0 0 5px;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .notice {
+            background: #fff9ed;
+            color: #77511b;
+            border: 1px solid #e5d5b7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card,
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(20, 40, 62, 0.04);
+        }
+
+        .summary-card {
+            padding: 20px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .summary-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 7px 0;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-body {
+            padding: 22px;
+        }
+
+        .group-title {
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 14px;
+            margin: 10px 0 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd9e2;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text);
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #c5eeea;
+            border-color: var(--teal);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 13px 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: var(--teal);
+            color: white;
+            flex: 1;
+        }
+
+        .secondary {
+            background: #e9f1f4;
+            color: var(--navy);
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        .gauge {
+            position: relative;
+            max-width: 270px;
+            margin: 10px auto;
+        }
+
+        .gauge svg {
+            width: 100%;
+            display: block;
+        }
+
+        .gauge-value {
+            position: absolute;
+            bottom: 8%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+        }
+
+        .gauge-label {
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .metric {
+            background: #f5f8fa;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .metric span {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 23px;
+            margin-top: 5px;
+        }
+
+        .message {
+            background: #eff5f7;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .message.error {
+            background: #fff1ef;
+            color: #9b302a;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 145px 1fr 55px;
+            align-items: center;
+            gap: 10px;
+            margin: 17px 0;
+            font-size: 12px;
+        }
+
+        .bar-track {
+            height: 10px;
+            background: #e5edf1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            background: var(--teal);
+            border-radius: 20px;
+        }
+
+        .history-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            background: #f7f9fb;
+            color: var(--muted);
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+        }
+
+        footer {
+            padding: 10px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        a {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .summary-value {
+                font-size: 21px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            .summary-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bar-row {
+                grid-template-columns: 110px 1fr 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <div class="brand">
+            <div class="brand-icon">∿</div>
+
+            <div>
+                <h1>Clinical Intelligence</h1>
+                <p>
+                    Mortality Prediction & Clinical Deterioration Research
+                </p>
+            </div>
+        </div>
+
+        <div id="apiStatus" class="status">
+            Checking API connection...
+        </div>
+    </header>
+
+    <main>
+
+        <h2>Model Inference Workspace</h2>
+
+        <p class="muted">
+            Experimental clinical machine learning dashboard
+        </p>
+
+        <p style="margin-top: 10px;">
+            <a href="/docs" target="_blank" rel="noopener">
+                Swagger API Documentation
+            </a>
+            &nbsp; | &nbsp;
+            <a href="/health" target="_blank" rel="noopener">
+                API Health Check
+            </a>
+        </p>
+
+        <div class="notice">
+            <strong>Research use only.</strong>
+            This retrospective research prototype has not been validated
+            for clinical decision-making. Hospital discharge offset
+            and other potentially post-prediction information require
+            temporal leakage assessment. Use synthetic inputs only.
+        </div>
+
+        <!-- Summary Cards -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-label">
+                    Historical Test ROC-AUC
+                </div>
+
+                <div class="summary-value">0.9464</div>
+
+                <div class="muted">
+                    Calibrated XGBoost
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-label">
+                    Model Features
+                </div>
+
+                <div class="summary-value">12</div>
+
+                <div class="muted">
+                    Structured clinical variables
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-label">
+                    Calibration Method
+                </div>
+
+                <div class="summary-value">
+                    Isotonic
+                </div>
+
+                <div class="muted">
+                    Probability calibration
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard">
+
+            <!-- Input Form -->
+
+            <article class="panel">
+
+                <div class="panel-header">
+                    <h3>Synthetic Feature Inputs</h3>
+
+                    <p class="muted">
+                        Inputs aligned with the original training schema.
+                    </p>
+                </div>
+
+                <div class="panel-body">
+
+                    <form id="predictionForm">
+
+                        <div class="group-title">
+                            Demographics and Encounter Information
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label for="age">Age</label>
+
+                                <input
+                                    id="age"
+                                    type="number"
+                                    value="65"
+                                    min="0"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label for="gender">
+                                    Gender Code
+                                </label>
+
+                                <select id="gender">
+                                    <option value="0">0</option>
+                                    <option value="1" selected>1</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="hospitaladmitoffset">
+                                    Hospital Admission Offset
+                                </label>
+
+                                <input
+                                    id="hospitaladmitoffset"
+                                    type="number"
+                                    value="-320"
+                                    step="any"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label for="hospitaldischargeoffset">
+                                    Hospital Discharge Offset
+                                </label>
+
+                                <input
+                                    id="hospitaldischargeoffset"
+                                    type="number"
+                                    value="6100"
+                                    step="any"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="group-title">
+                            Aggregated Vital Signs
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label for="mean_hr">
+                                    Mean Heart Rate
+                                </label>
+
+                                <input
+                                    id="mean_hr"
+                                    type="number"
+                                    value="83"
+                                    step="any"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="max_hr">
+                                    Maximum Heart Rate
+                                </label>
+
+                                <input
+                                    id="max_hr"
+                                    type="number"
+                                    value="109"
+                                    step="any"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="min_hr">
+                                    Minimum Heart Rate
+                                </label>
+
+                                <input
+                                    id="min_hr"
+                                    type="number"
+                                    value="62"
+                                    step="any"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="mean_resp">
+                                    Mean Respiratory Rate
+                                </label>
+
+                                <input
+                                    id="mean_resp"
+                                    type="number"
+                                    value="19"
+                                    step="any"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="mean_spo2">
+                                    Mean Oxygen Saturation
+                                </label>
+
+                                <input
+                                    id="mean_spo2"
+                                    type="number"
+                                    value="97"
+                                    step="any"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="mean_temp">
+                                    Mean Temperature
+                                </label>
+
+                                <input
+                                    id="mean_temp"
+                                    type="number"
+                                    value="37"
+                                    step="any"
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="group-title">
+                            Missingness Indicators
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label for="temp_missing">
+                                    Temperature Missingness Code
+                                </label>
+
+                                <select id="temp_missing">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="resp_missing">
+                                    Respiratory Missingness Code
+                                </label>
+
+                                <select id="resp_missing">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="actions">
+
+                            <button
+                                type="submit"
+                                class="primary"
+                                id="predictButton"
+                            >
+                                Run Model Inference
+                            </button>
+
+                            <button
+                                type="button"
+                                class="secondary"
+                                id="sampleButton"
+                            >
+                                Load Synthetic Example
+                            </button>
+
+                        </div>
+
+                        <p class="hint">
+                            Blank optional vital signs are imputed using
+                            saved training medians. Feature encodings
+                            and units must match the training notebook.
+                            The example is not a real patient record.
+                        </p>
+
+                    </form>
+                </div>
+
+            </article>
+
+            <!-- Model Results -->
+
+            <div>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>Model Prediction Results</h3>
+
+                        <p class="muted">
+                            Target: mortality
+                        </p>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div class="gauge">
+
+                            <svg viewBox="0 0 240 135"
+                                 aria-hidden="true">
+
+                                <path
+                                    d="M20 112 A100 100 0 0 1 220 112"
+                                    fill="none"
+                                    stroke="#e2ebee"
+                                    stroke-width="16"
+                                    stroke-linecap="round"
+                                    pathLength="100"
+                                />
+
+                                <path
+                                    id="gaugeArc"
+                                    d="M20 112 A100 100 0 0 1 220 112"
+                                    fill="none"
+                                    stroke="#087e83"
+                                    stroke-width="16"
+                                    stroke-linecap="round"
+                                    pathLength="100"
+                                    stroke-dasharray="0 100"
+                                    visibility="hidden"
+                                />
+
+                                <text
+                                    x="20"
+                                    y="132"
+                                    font-size="11"
+                                    fill="#617487"
+                                >0%</text>
+
+                                <text
+                                    x="220"
+                                    y="132"
+                                    font-size="11"
+                                    text-anchor="end"
+                                    fill="#617487"
+                                >100%</text>
+
+                            </svg>
+
+                            <div
+                                class="gauge-value"
+                                id="gaugeValue"
+                            >
+                                —
+                            </div>
+
+                        </div>
+
+                        <div class="gauge-label">
+                            Calibrated Mortality Probability
+                        </div>
+
+                        <div class="metric-grid">
+
+                            <div class="metric">
+                                <span>Raw Probability</span>
+                                <strong id="rawProbability">—</strong>
+                            </div>
+
+                            <div class="metric">
+                                <span>Experimental Class</span>
+                                <strong id="predictedClass">—</strong>
+                            </div>
+
+                            <div class="metric">
+                                <span>Decision Threshold</span>
+                                <strong id="threshold">—</strong>
+                            </div>
+
+                            <div class="metric">
+                                <span>Inference Source</span>
+                                <strong
+                                    id="modelName"
+                                    style="font-size: 17px;"
+                                >—</strong>
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="message"
+                            id="predictionMessage"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Submit synthetic features to generate
+                            a prediction from the trained model.
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- Model Performance -->
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>Historical Model Performance</h3>
+
+                        <p class="muted">
+                            Previously recorded test ROC-AUC
+                        </p>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div class="bar-row">
+
+                            <span>Logistic Regression</span>
+
+                            <div class="bar-track">
+                                <div class="bar" style="width: 92.20%;">
+                                </div>
+                            </div>
+
+                            <strong>0.9220</strong>
+
+                        </div>
+
+                        <div class="bar-row">
+
+                            <span>XGBoost Raw</span>
+
+                            <div class="bar-track">
+                                <div class="bar" style="width: 94.62%;">
+                                </div>
+                            </div>
+
+                            <strong>0.9462</strong>
+
+                        </div>
+
+                        <div class="bar-row">
+
+                            <span>XGBoost Calibrated</span>
+
+                            <div class="bar-track">
+                                <div class="bar" style="width: 94.64%;">
+                                </div>
+                            </div>
+
+                            <strong>0.9464</strong>
+
+                        </div>
+
+                        <p class="hint">
+                            Historical test Brier scores:
+                            raw 0.04897 and calibrated 0.04954.
+                            Calibration did not improve the test
+                            Brier score. These historical results
+                            have not been independently reproduced
+                            and require temporal leakage review.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Prediction History -->
+
+        <article class="panel">
+
+            <div class="panel-header">
+
+                <h3>Session Prediction History</h3>
+
+                <p class="muted">
+                    Successful API requests during the current session.
+                </p>
+
+            </div>
+
+            <div class="history-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Raw Probability</th>
+                            <th>Calibrated Probability</th>
+                            <th>Predicted Class</th>
+                            <th>Threshold</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="predictionHistory">
+
+                        <tr id="emptyHistory">
+                            <td colspan="5" class="empty">
+                                No predictions generated yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+        <footer>
+            Clinical Intelligence Research Prototype |
+            XGBoost with Isotonic Calibration |
+            FastAPI |
+            Research use only.
+            Not validated for patient care.
+        </footer>
+
+    </main>
+
+    <!-- JavaScript: Actual FastAPI Integration -->
+
+    <script>
+
+        "use strict";
+
+        const API_URL = window.location.origin;
+
+        const features = [
+            "age",
+            "gender",
+            "hospitaladmitoffset",
+            "hospitaldischargeoffset",
+            "mean_hr",
+            "max_hr",
+            "min_hr",
+            "mean_resp",
+            "mean_spo2",
+            "mean_temp",
+            "temp_missing",
+            "resp_missing"
+        ];
+
+        const sampleInput = {
+            age: 65,
+            gender: 1,
+            hospitaladmitoffset: -320,
+            hospitaldischargeoffset: 6100,
+            mean_hr: 83,
+            max_hr: 109,
+            min_hr: 62,
+            mean_resp: 19,
+            mean_spo2: 97,
+            mean_temp: 37,
+            temp_missing: 0,
+            resp_missing: 0
+        };
+
+        const form = document.getElementById("predictionForm");
+
+        const predictButton =
+            document.getElementById("predictButton");
+
+        const sampleButton =
+            document.getElementById("sampleButton");
+
+        function percentage(value) {
+            return (value * 100).toFixed(2) + "%";
+        }
+
+        function clearResults(message, isError = false) {
+
+            [
+                "gaugeValue",
+                "rawProbability",
+                "predictedClass",
+                "threshold",
+                "modelName"
+            ].forEach(id => {
+                document.getElementById(id).textContent = "—";
+            });
+
+            document.getElementById("gaugeArc")
+                .setAttribute("visibility", "hidden");
+
+            const messageElement =
+                document.getElementById("predictionMessage");
+
+            messageElement.textContent = message;
+
+            messageElement.className =
+                isError ? "message error" : "message";
+        }
+
+        // Shared API request function
+
+        async function apiRequest(endpoint, options = {}) {
+
+            const response = await fetch(
+                API_URL + endpoint,
+                {
+                    ...options,
+                    signal: AbortSignal.timeout(20000)
+                }
+            );
+
+            let result;
+
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error(
+                    "Server returned an invalid JSON response."
+                );
+            }
+
+            if (!response.ok) {
+
+                const detail =
+                    typeof result.detail === "string"
+                    ? result.detail
+                    : "API request failed. HTTP " + response.status;
+
+                throw new Error(detail);
+            }
+
+            return result;
+        }
+
+        // Verify API connectivity and model loading
+
+        async function checkAPIHealth() {
+
+            const status =
+                document.getElementById("apiStatus");
+
+            try {
+
+                const data = await apiRequest("/health");
+
+                if (
+                    data.model_loaded !== true ||
+                    data.calibrator_loaded !== true ||
+                    data.feature_count !== 12 ||
+                    data.target !== "mortality"
+                ) {
+                    throw new Error(
+                        "Unexpected model configuration."
+                    );
+                }
+
+                status.textContent =
+                    "● API Connected | Model Loaded";
+
+                status.className = "status good";
+
+            } catch (error) {
+
+                status.textContent =
+                    "● API or Model Unavailable";
+
+                status.className = "status bad";
+            }
+        }
+
+        // Collect the exact training features
+
+        function getPayload() {
+
+            const payload = {};
+
+            features.forEach(feature => {
+
+                const value = document
+                    .getElementById(feature)
+                    .value.trim();
+
+                payload[feature] =
+                    value === "" ? null : Number(value);
+
+                if (
+                    payload[feature] !== null &&
+                    !Number.isFinite(payload[feature])
+                ) {
+                    throw new Error(
+                        "Invalid input: " + feature
+                    );
+                }
+            });
+
+            return payload;
+        }
+
+        // Populate prediction history
+
+        function addPredictionHistory(result) {
+
+            const emptyHistory =
+                document.getElementById("emptyHistory");
+
+            if (emptyHistory) {
+                emptyHistory.remove();
+            }
+
+            const history =
+                document.getElementById("predictionHistory");
+
+            const row = document.createElement("tr");
+
+            const values = [
+                new Date().toLocaleTimeString(),
+                percentage(result.raw_probability),
+                percentage(result.calibrated_probability),
+                String(result.predicted_class),
+                percentage(result.decision_threshold)
+            ];
+
+            values.forEach(value => {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value;
+
+                row.appendChild(cell);
+            });
+
+            history.prepend(row);
+        }
+
+        // Display genuine model output
+
+        function updatePredictionResults(result) {
+
+            const probabilities = [
+                result.raw_probability,
+                result.calibrated_probability,
+                result.decision_threshold
+            ];
+
+            const validProbabilities = probabilities.every(
+                value =>
+                    typeof value === "number" &&
+                    Number.isFinite(value) &&
+                    value >= 0 &&
+                    value <= 1
+            );
+
+            if (
+                result.model !== "xgboost" ||
+                result.target !== "mortality" ||
+                result.research_only !== true ||
+                !validProbabilities ||
+                ![0, 1].includes(result.predicted_class)
+            ) {
+                throw new Error(
+                    "Unexpected API prediction response."
+                );
+            }
+
+            document.getElementById(
+                "gaugeValue"
+            ).textContent =
+                percentage(result.calibrated_probability);
+
+            document.getElementById(
+                "rawProbability"
+            ).textContent =
+                percentage(result.raw_probability);
+
+            document.getElementById(
+                "predictedClass"
+            ).textContent =
+                result.predicted_class;
+
+            document.getElementById(
+                "threshold"
+            ).textContent =
+                percentage(result.decision_threshold);
+
+            document.getElementById(
+                "modelName"
+            ).textContent =
+                "XGBoost API";
+
+            const gaugeArc =
+                document.getElementById("gaugeArc");
+
+            gaugeArc.setAttribute(
+                "stroke-dasharray",
+                (result.calibrated_probability * 100) + " 100"
+            );
+
+            gaugeArc.setAttribute(
+                "visibility",
+                result.calibrated_probability > 0
+                    ? "visible"
+                    : "hidden"
+            );
+
+            document.getElementById(
+                "predictionMessage"
+            ).textContent =
+                result.warning ||
+                "Retrospective research use only.";
+
+            addPredictionHistory(result);
+        }
+
+        // Send request to the trained-model API
+
+        form.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            predictButton.disabled = true;
+            sampleButton.disabled = true;
+
+            predictButton.textContent = "Running Inference...";
+
+            clearResults("Requesting model inference...");
+
+            try {
+
+                const payload = getPayload();
+
+                const result = await apiRequest(
+                    "/predict",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                updatePredictionResults(result);
+
+                await checkAPIHealth();
+
+            } catch (error) {
+
+                clearResults(
+                    "Prediction unavailable: " + error.message,
+                    true
+                );
+
+                await checkAPIHealth();
+
+            } finally {
+
+                predictButton.disabled = false;
+                sampleButton.disabled = false;
+
+                predictButton.textContent =
+                    "Run Model Inference";
+            }
+        });
+
+        // Load an artificial test example
+
+        sampleButton.addEventListener("click", () => {
+
+            Object.entries(sampleInput).forEach(
+                ([feature, value]) => {
+
+                    document.getElementById(
+                        feature
+                    ).value = value;
+                }
+            );
+
+            clearResults(
+                "Synthetic example loaded. Run inference to continue."
+            );
+        });
+
+        form.addEventListener("input", () => {
+            clearResults(
+                "Inputs changed. Run inference for a new result."
+            );
+        });
+
+        // Check backend availability on page load
+
+        checkAPIHealth();
+
+    </script>
+
+</body>
+</html>

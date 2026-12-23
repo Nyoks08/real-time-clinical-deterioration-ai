@@ -1,6 +1,8 @@
+
 # Virtual environment
 .venv/
 venv/
+env/
 
 # Python
 __pycache__/
@@ -11,18 +13,35 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Environment variables
+# Environment variables and credentials
 .env
+.env.*
+!.env.example
+credentials.json
+service-account*.json
+*credentials*.json
+*.pem
+*.key
+key.json
 
-# Data and model artifacts
-data/raw/
-data/processed/
+# Restricted clinical data
+data/
+*.parquet
+*.csv
+
+# Trained model artifacts
 models/trained/
 models/artifacts/
 outputs/
 *.pkl
 *.joblib
+
+# JSON files
 *.json
+
+# Allow selected research documentation
+!artifacts/metrics_summary.json
+!artifacts/inference_config.json
 
 # OS / editor files
 .DS_Store
